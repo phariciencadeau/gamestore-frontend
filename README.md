@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+# GameStore – Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interfaz web de **GameStore**, una tienda de videojuegos. Está hecha con React y se comunica con una API REST propia (Spring Boot) que protege las rutas con **JWT** y roles.
 
-## Available Scripts
+Proyecto de la asignatura **DSY1104 – Desarrollo Fullstack II** (Evaluación Final Transversal).
 
-In the project directory, you can run:
+- Backend: https://github.com/phariciencadeau/gamestore-backend
 
-### `npm start`
+## Tecnologías
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Área | Herramienta |
+|---|---|
+| Interfaz | React 19, React Router 7 |
+| Estilos | Bootstrap 5.3 (diseño responsivo) y CSS propio |
+| Comunicación con la API | Axios, con un interceptor que agrega el token `Authorization: Bearer` |
+| Pruebas unitarias | Jasmine + Karma (Chrome sin ventana) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Cómo ejecutarlo
 
-### `npm test`
+Requisitos: **Node.js 18 o superior** y el **backend corriendo en el puerto 8080** (ver el repositorio del backend).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
+La aplicación abre en http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Si el backend está en otra dirección, se puede cambiar con una variable de entorno antes de arrancar:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+REACT_APP_API_URL=http://otra-direccion:8080/api/v1
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Orden de arranque: **MySQL → backend (8080) → frontend (3000)**.
 
-### `npm run eject`
+## Usuarios de prueba
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Rol | Correo | Contraseña | Qué puede hacer |
+|---|---|---|---|
+| Administrador | admin@duoc.cl | admin123 | Acceso total al panel (productos, blogs y usuarios) |
+| Vendedor | luis@duoc.cl | 1234 | Entra al panel con acceso reducido |
+| Cliente | maria@gmail.com | 1234 | Solo la tienda; no entra al panel |
+| Cliente | carlos@profesor.duoc.cl | 1234 | Solo la tienda; no entra al panel |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Rutas
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Ruta | Descripción |
+|---|---|
+| `/` | Página de inicio |
+| `/login` | Inicio de sesión |
+| `/registro` | Registro de usuarios nuevos (rol cliente) |
+| `/admin` | Panel de administración (solo administrador y vendedor) |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Validaciones de formulario
 
-## Learn More
+- **Correo:** obligatorio, máximo 100 caracteres, solo `@duoc.cl`, `@profesor.duoc.cl` o `@gmail.com`.
+- **Contraseña:** de 4 a 10 caracteres.
+- **RUN:** de 7 a 9 caracteres, sin puntos ni guion, con dígito verificador correcto (módulo 11).
+- **Nombre:** obligatorio, máximo 50. **Apellidos:** obligatorio, máximo 100.
+- **Dirección:** obligatoria, máximo 300. **Fecha de nacimiento:** opcional.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Las mismas reglas se validan también en el backend.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Pruebas unitarias (Jasmine + Karma)
 
-### Code Splitting
+```bash
+npm run test:karma
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Ejecuta 40 pruebas sobre las funciones de validación, el login y el registro. El backend se simula, así que no hace falta tenerlo encendido. Al terminar se genera el informe de cobertura en `coverage/index.html`.
 
-### Analyzing the Bundle Size
+## Estructura
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+src/
+  Pages_reacts/   login, registro, inicio y panel de administración
+  services/       UsuarioService.js (llamadas a la API con Axios)
+  utils/          validaciones, manejo de sesión y datos de regiones
+test/             pruebas Jasmine (*.spec.js) y entrada de Karma
+karma.conf.js     configuración de Karma
+```
 
-### Making a Progressive Web App
+## Notas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Los productos y blogs del panel se guardan en `localStorage`. Los **usuarios** se guardan en la base de datos MySQL a través de la API.
 
-### Advanced Configuration
+## Autor
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Pharicien Cadeau
