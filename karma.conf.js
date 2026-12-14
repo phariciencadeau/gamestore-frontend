@@ -37,10 +37,11 @@ module.exports = function (config) {
     },
 
     reporters: ['spec', 'coverage'],
-    coverageReporter: {
-      dir: 'coverage',
-      reporters: [{ type: 'text-summary' }, { type: 'html' }, { type: 'lcov' }],
-    },
+   coverageReporter: {
+  dir: 'coverage',
+  subdir: '.', // deja el informe en coverage/index.html
+  reporters: [{ type: 'text-summary' }, { type: 'html' }, { type: 'lcov' }],
+},
 
     browsers: ['ChromeHeadless'],
     customLaunchers: {
