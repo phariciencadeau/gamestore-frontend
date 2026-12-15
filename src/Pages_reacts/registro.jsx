@@ -166,6 +166,7 @@ function Registro() {
               type="text"
               id="run"
               name="run"
+              autoComplete="off"
               maxLength="9"
               placeholder="123456785"
               value={formData.run}
@@ -180,6 +181,7 @@ function Registro() {
               type="text"
               id="nombre"
               name="nombre"
+              autoComplete="given-name"
               maxLength="50"
               value={formData.nombre}
               onChange={handleChange}
@@ -193,6 +195,7 @@ function Registro() {
               type="text"
               id="apellidos"
               name="apellidos"
+              autoComplete="family-name"
               maxLength="100"
               value={formData.apellidos}
               onChange={handleChange}
@@ -206,6 +209,7 @@ function Registro() {
               type="email"
               id="correo"
               name="correo"
+              autoComplete="email"
               maxLength="100"
               value={formData.correo}
               onChange={handleChange}
@@ -219,6 +223,7 @@ function Registro() {
               type="date"
               id="fecha-nacimiento"
               name="fechaNacimiento"
+              autoComplete="bday"
               value={formData.fechaNacimiento}
               onChange={handleChange}
             />
@@ -230,6 +235,7 @@ function Registro() {
               type="password"
               id="contrasena"
               name="contrasena"
+              autoComplete="new-password"
               maxLength="10"
               value={formData.contrasena}
               onChange={handleChange}
@@ -243,6 +249,7 @@ function Registro() {
               type="password"
               id="confirmar"
               name="confirmar"
+              autoComplete="new-password"
               maxLength="10"
               value={formData.confirmar}
               onChange={handleChange}
@@ -253,7 +260,7 @@ function Registro() {
           <div className="row g-3">
             <div className={`${claseCampo('region')} col-12 col-md-6`} id="campo-region">
               <label htmlFor="region">Región</label>
-              <select id="region" name="region" value={formData.region} onChange={handleChange}>
+              <select id="region" name="region" autoComplete="address-level1" value={formData.region} onChange={handleChange}>
                 <option value="">-- Seleccione la región --</option>
                 {REGIONES.map((r) => (
                   <option key={r.nombre} value={r.nombre}>{r.nombre}</option>
@@ -264,7 +271,7 @@ function Registro() {
 
             <div className={`${claseCampo('comuna')} col-12 col-md-6`} id="campo-comuna">
               <label htmlFor="comuna">Comuna</label>
-              <select id="comuna" name="comuna" value={formData.comuna} onChange={handleChange}>
+              <select id="comuna" name="comuna" autoComplete="address-level2" value={formData.comuna} onChange={handleChange}>
                 <option value="">-- Seleccione la comuna --</option>
                 {comunas.map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -280,6 +287,7 @@ function Registro() {
               type="text"
               id="direccion"
               name="direccion"
+              autoComplete="street-address"
               maxLength="300"
               value={formData.direccion}
               onChange={handleChange}

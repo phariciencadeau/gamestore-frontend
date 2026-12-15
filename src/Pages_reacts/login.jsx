@@ -94,6 +94,7 @@ function Login() {
               type="email"
               id="correo"
               name="correo"
+              autoComplete="username"
               maxLength="100"
               value={correo}
               onChange={handleCorreo}
@@ -107,6 +108,7 @@ function Login() {
               type="password"
               id="contrasena"
               name="contrasena"
+              autoComplete="current-password"
               maxLength="10"
               value={contrasena}
               onChange={handleContrasena}
