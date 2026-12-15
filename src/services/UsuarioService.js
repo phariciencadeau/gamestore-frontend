@@ -40,7 +40,9 @@ class UsuarioService {
       contrasena,
     });
   }
-
+  refresh() {
+    return axios.post(`${BASE_URL}/auth/refresh`);
+  }
   registro(usuario) {
     return axios.post(`${BASE_URL}/auth/registro`, usuario);
   }
